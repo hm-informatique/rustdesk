@@ -1,1 +1,19 @@
 
+name: HM Informatique - RustDesk Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: "Version stable de RustDesk à compiler (exemple : 1.5.1)"
+        required: true
+        type: string
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.release-tag }}
+      publish-update-metadata: false
+
