@@ -1,7 +1,7 @@
 
-name: HM Informatique - RustDesk Build
+"name": HM Informatique - RustDesk Build
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       release-tag:
